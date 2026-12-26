@@ -1,17 +1,9 @@
-import sys
+def printf(*args, **kwargs): print(*args, **kwargs, flush=True)
 
-# sys.stdin = open("large.in")
-
-
-def printf(output):
-    sys.stdout.write(output + "\n")
-    sys.stdout.flush()
-
-
-t = int(sys.stdin.readline())
+t = int(input())
 for ti in range(1, t + 1):
-    c = int(sys.stdin.readline())
-    balls = [int(x) for x in sys.stdin.readline().split(" ")]
+    c = int(input())
+    balls = [int(x) for x in input().split(" ")]
     if balls[0] == 0 or balls[-1] == 0:
         printf("Case #{}: {}".format(ti, "IMPOSSIBLE"))
         continue
@@ -27,8 +19,6 @@ for ti in range(1, t + 1):
         max_diff = max(max_diff, abs(col_i - ball))
     printf("Case #{}: {}".format(ti, max_diff + 1))
     grid = [["." for _ in range(c)] for __ in range(max_diff + 1)]
-    assert(0 in cols[0])
-    assert(c - 1 in cols[c - 1])
     for i, loc in enumerate(locs):
         if i == loc:
             continue
